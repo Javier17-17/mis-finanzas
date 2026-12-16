@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="es">
@@ -9,8 +11,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <meta name="theme-color" content="#0b1019">
 
@@ -48,17 +48,15 @@ color:#f4f7fc;
 
 font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 
-padding:env(safe-area-inset-top) 18px 110px;
+padding:env(safe-area-inset-top) 16px 110px;
 
 }
 
 main{max-width:600px;margin:auto}
 
-h1{font-size:27px;margin:26px 0 5px}
+h1{font-size:27px;margin:25px 0 6px}
 
-h2{font-size:19px;margin:0 0 16px}
-
-h3{font-size:15px;margin:0 0 10px}
+h2{font-size:18px;margin:0 0 15px}
 
 p{line-height:1.5}
 
@@ -72,29 +70,17 @@ border:1px solid var(--border);
 
 border-radius:20px;
 
-padding:19px;
+padding:18px;
 
-margin:15px 0;
-
-}
-
-.hero{
-
-background:linear-gradient(135deg,#193c35,#142331);
+margin:14px 0;
 
 }
 
-.balance{
+.hero{background:linear-gradient(135deg,#193c35,#142331)}
 
-font-size:39px;
+.balance{font-size:38px;font-weight:750;margin:12px 0}
 
-font-weight:750;
-
-margin:12px 0;
-
-letter-spacing:-1.5px;
-
-}
+.amount{font-size:23px;font-weight:700;margin-top:8px}
 
 .green{color:var(--green)}
 
@@ -102,29 +88,9 @@ letter-spacing:-1.5px;
 
 .blue{color:var(--blue)}
 
-.grid{
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-display:grid;
-
-grid-template-columns:1fr 1fr;
-
-gap:12px;
-
-}
-
-.grid .card{margin:0}
-
-.amount{
-
-font-size:23px;
-
-font-weight:700;
-
-margin-top:9px;
-
-overflow-wrap:anywhere;
-
-}
+.grid .card{margin:0;padding:14px}
 
 .row{
 
@@ -136,7 +102,7 @@ justify-content:space-between;
 
 gap:10px;
 
-padding:12px 0;
+padding:11px 0;
 
 }
 
@@ -152,19 +118,11 @@ border-radius:20px;
 
 overflow:hidden;
 
-margin:8px 0 15px;
+margin:7px 0 14px;
 
 }
 
-.fill{
-
-height:100%;
-
-background:var(--green);
-
-border-radius:20px;
-
-}
+.fill{height:100%;border-radius:20px}
 
 button,input,select{font:inherit}
 
@@ -172,9 +130,9 @@ button{
 
 border:0;
 
-border-radius:13px;
+border-radius:12px;
 
-padding:14px;
+padding:12px;
 
 font-weight:650;
 
@@ -182,33 +140,23 @@ cursor:pointer;
 
 }
 
-.primary{
-
-background:var(--green);
-
-color:#07271b;
-
-width:100%;
-
-}
+.primary{background:var(--green);color:#07271b;width:100%}
 
 .secondary{
 
-background:#263244;
-
-color:white;
-
-width:100%;
-
-margin-top:10px;
+background:#263244;color:white;width:100%;margin-top:9px
 
 }
+
+.mini{background:#263244;color:white;font-size:12px;padding:8px}
+
+.danger{color:var(--red)}
 
 input,select{
 
 width:100%;
 
-padding:14px;
+padding:13px;
 
 border-radius:12px;
 
@@ -244,7 +192,7 @@ background:#111a28;
 
 border-top:1px solid var(--border);
 
-padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+padding:10px 2px calc(10px + env(safe-area-inset-bottom));
 
 z-index:10;
 
@@ -256,9 +204,9 @@ background:transparent;
 
 color:var(--muted);
 
-font-size:11px;
+font-size:10px;
 
-padding:5px;
+padding:4px;
 
 }
 
@@ -276,25 +224,33 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 
 td,th{
 
-padding:12px 4px;
+padding:12px 3px;
 
 text-align:right;
 
-border-bottom:1px solid var(--border);
+border-bottom:1px solid var(--border)
 
 }
 
 td:first-child,th:first-child{text-align:left}
 
-.delete{
+.tag{
 
-background:transparent;
+font-size:11px;
 
-color:var(--red);
+background:#263244;
 
-padding:8px;
+border-radius:7px;
+
+padding:4px 7px;
+
+display:inline-block;
+
+margin-top:5px
 
 }
+
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 
 </style>
 
@@ -348,7 +304,7 @@ padding:8px;
 
 <div class="card">
 
-<small>Objetivo mensual</small>
+<small>Objetivo de ahorro</small>
 
 <div class="amount blue" id="saving"></div>
 
@@ -366,15 +322,27 @@ padding:8px;
 
 <div class="card">
 
-<h2>Previsión de ahorro</h2>
+<h2>Pagos pendientes</h2>
 
-<small>Próximos 12 meses</small>
+<div id="homePending"></div>
+
+<button class="secondary" onclick="show('recurrentes')">
+
+Ver recurrentes
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Previsión de ahorro</h2>
 
 <div id="chart"></div>
 
 <div class="row">
 
-<small>Saldo previsto</small>
+<small>Saldo previsto en 12 meses</small>
 
 <strong class="green" id="future"></strong>
 
@@ -398,9 +366,9 @@ padding:8px;
 
 <div class="card">
 
-<h2>Nuevo movimiento</h2>
+<h2 id="movementTitle">Nuevo movimiento</h2>
 
-<label>Tipo de movimiento</label>
+<label>Tipo</label>
 
 <select id="type" onchange="changeType()">
 
@@ -414,7 +382,7 @@ padding:8px;
 
 <div id="debtSelect" style="display:none">
 
-<label>Deuda que quieres pagar</label>
+<label>Deuda</label>
 
 <select id="debtId">
 
@@ -428,11 +396,15 @@ padding:8px;
 
 <label>Concepto</label>
 
-<input id="concept" placeholder="Nómina, gasolina, ocio...">
+<input id="concept" placeholder="Nómina, gasolina...">
+
+<label>Categoría</label>
+
+<select id="category"></select>
 
 <label>Importe (€)</label>
 
-<input id="quantity" type="number" min="0.01" step="0.01" placeholder="0.00">
+<input id="quantity" type="number" min="0.01" step="0.01">
 
 <label>Fecha</label>
 
@@ -440,13 +412,153 @@ padding:8px;
 
 <button class="primary" onclick="addMovement()">Guardar movimiento</button>
 
+<button class="secondary" onclick="resetMovement()">Limpiar formulario</button>
+
 </div>
 
 <div class="card">
 
 <h2>Historial</h2>
 
+<label>Filtrar por mes</label>
+
+<input id="historyMonth" type="month" onchange="render()">
+
+<button class="secondary" onclick="$('historyMonth').value='';render()">Ver todos</button>
+
 <div id="history"></div>
+
+</div>
+
+</section>
+
+<section id="recurrentes" class="page">
+
+<h1>Recurrentes</h1>
+
+<p class="muted">Tus ingresos y pagos habituales.</p>
+
+<div class="grid">
+
+<div class="card">
+
+<small>Ingresos fijos / mes</small>
+
+<div class="amount green" id="fixedIncome"></div>
+
+</div>
+
+<div class="card">
+
+<small>Gastos fijos / mes</small>
+
+<div class="amount red" id="fixedExpenses"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Pagos por confirmar</h2>
+
+<div id="pendingList"></div>
+
+</div>
+
+<div class="card">
+
+<h2 id="recTitle">Nuevo recurrente</h2>
+
+<label>Tipo</label>
+
+<select id="rType" onchange="changeRecType()">
+
+<option value="expense">Gasto</option>
+
+<option value="income">Ingreso</option>
+
+<option value="debt">Devolución de deuda</option>
+
+</select>
+
+<div id="rDebtBox" style="display:none">
+
+<label>Deuda</label>
+
+<select id="rDebt">
+
+<option value="garage">Plaza de garaje</option>
+
+<option value="moto">Moto</option>
+
+</select>
+
+</div>
+
+<label>Concepto</label>
+
+<input id="rConcept" placeholder="Gimnasio, Spotify...">
+
+<label>Categoría</label>
+
+<select id="rCategory"></select>
+
+<label>Importe (€)</label>
+
+<input id="rAmount" type="number" min="0.01" step="0.01">
+
+<label>Día del mes (1-31)</label>
+
+<input id="rDay" type="number" min="1" max="31" value="1">
+
+<label>Frecuencia</label>
+
+<select id="rFreq">
+
+<option value="1">Mensual</option>
+
+<option value="3">Trimestral</option>
+
+<option value="6">Semestral</option>
+
+<option value="12">Anual</option>
+
+</select>
+
+<label>Mes del primer pago</label>
+
+<input id="rStart" type="month">
+
+<label>Modo de registro</label>
+
+<select id="rMode">
+
+<option value="manual">Confirmación manual</option>
+
+<option value="auto">Automático al abrir la app</option>
+
+</select>
+
+<button class="primary" onclick="saveRecurring()">Guardar recurrente</button>
+
+<button class="secondary" onclick="resetRecurring()">Limpiar formulario</button>
+
+</div>
+
+<div class="card">
+
+<h2>Mis movimientos recurrentes</h2>
+
+<div id="recList"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Calendario de este mes</h2>
+
+<div id="calendar"></div>
 
 </div>
 
@@ -455,8 +567,6 @@ padding:8px;
 <section id="deudas" class="page">
 
 <h1>Mis deudas</h1>
-
-<p class="muted">Cada pago cuenta.</p>
 
 <div class="card hero">
 
@@ -486,7 +596,7 @@ padding:8px;
 
 <h1>Mi futuro</h1>
 
-<p class="muted">Visualiza cómo crecerá tu dinero.</p>
+<p class="muted">Simulación desde tu saldo actual.</p>
 
 <div class="card">
 
@@ -500,27 +610,19 @@ padding:8px;
 
 <h2>Previsión mensual</h2>
 
-<small>Simulación desde tu saldo actual.</small>
-
 <table>
 
 <thead>
 
-<tr>
-
-<th>Mes</th>
-
-<th>Ahorros</th>
-
-<th>Deuda</th>
-
-</tr>
+<tr><th>Mes</th><th>Ahorros</th><th>Deuda</th></tr>
 
 </thead>
 
 <tbody id="forecast"></tbody>
 
 </table>
+
+<small>Supone que cumples tu presupuesto mensual y destinas al ahorro la cuota liberada al terminar la deuda.</small>
 
 </div>
 
@@ -530,7 +632,7 @@ padding:8px;
 
 <h1>Ajustes</h1>
 
-<p class="muted">Personaliza tus finanzas.</p>
+<p class="muted">Mis Finanzas · Versión 2.0</p>
 
 <div class="card">
 
@@ -540,23 +642,23 @@ padding:8px;
 
 <label>Sueldo mensual (€)</label>
 
-<input id="cfgSalary" type="number">
+<input id="cfgSalary" type="number" step="0.01">
 
 <label>Ahorro mensual previsto (€)</label>
 
-<input id="cfgSaving" type="number">
+<input id="cfgSaving" type="number" step="0.01">
 
 <label>Pago mensual de deuda (€)</label>
 
-<input id="cfgPayment" type="number">
+<input id="cfgPayment" type="number" step="0.01">
 
 <label>Deuda inicial del garaje (€)</label>
 
-<input id="cfgGarage" type="number">
+<input id="cfgGarage" type="number" step="0.01">
 
 <label>Deuda inicial de la moto (€)</label>
 
-<input id="cfgMoto" type="number">
+<input id="cfgMoto" type="number" step="0.01">
 
 <button class="primary" onclick="saveSettings()">Guardar ajustes</button>
 
@@ -566,11 +668,9 @@ padding:8px;
 
 <h2>Copias de seguridad</h2>
 
-<p class="muted">Guarda una copia de tus datos periódicamente.</p>
-
 <button class="secondary" onclick="exportData()">Exportar datos</button>
 
-<button class="secondary" onclick="document.getElementById('importFile').click()">Importar datos</button>
+<button class="secondary" onclick="$('importFile').click()">Importar datos</button>
 
 <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
 
@@ -584,11 +684,13 @@ padding:8px;
 
 <button class="active" data-page="inicio" onclick="show('inicio')"><span>⌂</span>Inicio</button>
 
-<button data-page="movimientos" onclick="show('movimientos')"><span>↕</span>Movimientos</button>
+<button data-page="movimientos" onclick="show('movimientos')"><span>↕</span>Gastos</button>
+
+<button data-page="recurrentes" onclick="show('recurrentes')"><span>↻</span>Fijos</button>
 
 <button data-page="deudas" onclick="show('deudas')"><span>€</span>Deudas</button>
 
-<button data-page="prevision" onclick="show('prevision')"><span>↗</span>Previsión</button>
+<button data-page="prevision" onclick="show('prevision')"><span>↗</span>Futuro</button>
 
 <button data-page="ajustes" onclick="show('ajustes')"><span>⚙</span>Ajustes</button>
 
@@ -604,15 +706,27 @@ style:'currency',currency:'EUR'
 
 });
 
-const today=()=>{
+const round=n=>Math.round(n*100)/100;
+
+const uid=()=>crypto.randomUUID();
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+
+'&':'&amp;','<':'&lt;','>':'&gt;',
+
+'"':'&quot;',"'":'&#39;'
+
+}[c]));
+
+function today(){
 
 const d=new Date();
 
 return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
-};
+}
 
-const monthName=i=>{
+function monthName(i){
 
 const d=new Date();
 
@@ -622,19 +736,99 @@ d.setMonth(d.getMonth()+i);
 
 return d.toLocaleDateString('es-ES',{month:'short',year:'numeric'});
 
-};
+}
 
 const defaults={
 
 balance:0,salary:0,saving:0,payment:0,
 
-garage:0,moto:0,movements:[]
+garage:0,moto:0,movements:[],
+
+recurring:[],skipped:[]
 
 };
 
-let data;
+let data=structuredClone(defaults);
 
 let firstRun=false;
+
+let editingMovement=null;
+
+let editingRecurring=null;
+
+let pending=[];
+
+function validate(d){
+
+const keys=['balance','salary','saving','payment','garage','moto'];
+
+if(!d||!keys.every(k=>typeof d[k]==='number'&&Number.isFinite(d[k])&&d[k]>=0))throw Error('Datos inválidos');
+
+if(d.saving+d.payment>d.salary)throw Error('Presupuesto inválido');
+
+if(!Array.isArray(d.movements))throw Error('Historial inválido');
+
+if(!d.movements.every(m=>
+
+typeof m.id==='string'&&
+
+['income','expense','debt'].includes(m.type)&&
+
+typeof m.amount==='number'&&Number.isFinite(m.amount)&&m.amount>0&&
+
+typeof m.concept==='string'&&
+
+typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&
+
+m.date<=today()&&
+
+(m.type!=='debt'||['garage','moto'].includes(m.debt))
+
+))throw Error('Movimientos inválidos');
+
+const recurring=d.recurring??[];
+
+const skipped=d.skipped??[];
+
+if(!Array.isArray(recurring)||!Array.isArray(skipped))throw Error('Recurrentes inválidos');
+
+if(!recurring.every(r=>
+
+typeof r.id==='string'&&
+
+typeof r.concept==='string'&&
+
+['income','expense','debt'].includes(r.type)&&
+
+Number.isFinite(r.amount)&&r.amount>0&&
+
+Number.isInteger(r.day)&&r.day>=1&&r.day<=31&&
+
+[1,3,6,12].includes(r.freq)&&
+
+/^\d{4}-(0[1-9]|1[0-2])$/.test(r.start)&&
+
+['auto','manual'].includes(r.mode)&&
+
+typeof r.active==='boolean'&&
+
+(r.type!=='debt'||['garage','moto'].includes(r.debt))
+
+))throw Error('Configuración recurrente inválida');
+
+if(!skipped.every(s=>typeof s==='string'))throw Error('Datos inválidos');
+
+for(const id of ['garage','moto']){
+
+const paid=d.movements.filter(m=>m.type==='debt'&&m.debt===id).reduce((s,m)=>s+m.amount,0);
+
+if(round(paid)>d[id])throw Error('Deuda inválida');
+
+}
+
+return {...defaults,...d,recurring,skipped};
+
+}
 
 try{
 
@@ -642,11 +836,11 @@ const saved=localStorage.getItem('misFinanzasV1');
 
 firstRun=!saved;
 
-data=saved?JSON.parse(saved):structuredClone(defaults);
+if(saved)data=validate(JSON.parse(saved));
 
 }catch(e){
 
-data=structuredClone(defaults);
+alert('No se pudieron leer los datos anteriores. Importa tu copia de seguridad antes de continuar.');
 
 firstRun=true;
 
@@ -660,7 +854,7 @@ localStorage.setItem('misFinanzasV1',JSON.stringify(data));
 
 }catch(e){
 
-alert('No se han podido guardar los datos. Exporta una copia de seguridad.');
+alert('Error de almacenamiento. Exporta una copia.');
 
 }
 
@@ -674,11 +868,7 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 
 $(page).classList.add('active');
 
-document.querySelectorAll('nav button').forEach(b=>{
-
-b.classList.toggle('active',b.dataset.page===page);
-
-});
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
 
 window.scrollTo(0,0);
 
@@ -686,51 +876,73 @@ window.scrollTo(0,0);
 
 function balance(){
 
-return data.balance+data.movements.reduce((sum,m)=>
-
-sum+(m.type==='income'?m.amount:-m.amount),0);
+return round(data.balance+data.movements.reduce((s,m)=>s+(m.type==='income'?m.amount:-m.amount),0));
 
 }
 
-function paid(id){
+function paid(id,exclude=null){
 
-return data.movements.filter(m=>m.type==='debt'&&m.debt===id)
-
-.reduce((sum,m)=>sum+m.amount,0);
+return round(data.movements.filter(m=>m.type==='debt'&&m.debt===id&&m.id!==exclude).reduce((s,m)=>s+m.amount,0));
 
 }
 
-function remaining(id){
+function remaining(id,exclude=null){
 
-return Math.max(0,data[id]-paid(id));
+return Math.max(0,round(data[id]-paid(id,exclude)));
 
 }
 
 function debt(){
 
-return remaining('garage')+remaining('moto');
+return round(remaining('garage')+remaining('moto'));
+
+}
+
+function fixed(type){
+
+return round(data.recurring.filter(r=>r.active&&r.type===type).reduce((s,r)=>s+r.amount/r.freq,0));
 
 }
 
 function prediction(i){
 
+const saving=Math.min(data.saving,data.salary-data.payment-fixed('expense'));
+
 const repayment=Math.min(debt(),i*data.payment);
 
 return {
 
-balance:balance()+i*data.saving+Math.max(0,i*data.payment-repayment),
+balance:round(balance()+i*saving+Math.max(0,i*data.payment-repayment)),
 
-debt:Math.max(0,debt()-repayment)
+debt:round(Math.max(0,debt()-repayment))
 
 };
 
 }
 
-function progress(value,total,color){
+function progress(v,total,color='#42dda4'){
 
-const percent=total>0?Math.min(100,Math.max(0,value/total*100)):0;
+const p=total>0?Math.max(0,Math.min(100,v/total*100)):0;
 
-return `<div class="progress"><div class="fill" style="width:${percent}%;background:${color||'#42dda4'}"></div></div>`;
+return `<div class="progress"><div class="fill" style="width:${p}%;background:${color}"></div></div>`;
+
+}
+
+const categories=[
+
+'General','Nómina','Gimnasio','Suscripciones',
+
+'Garaje','Gasolina','Moto','Coche','Ocio',
+
+'Restaurantes','Ropa','Compras','Seguros',
+
+'Viajes','Salud','Otros'
+
+];
+
+for(const id of ['category','rCategory']){
+
+$(id).innerHTML=categories.map(c=>`<option>${c}</option>`).join('');
 
 }
 
@@ -740,11 +952,37 @@ $('debtSelect').style.display=$('type').value==='debt'?'block':'none';
 
 }
 
+function changeRecType(){
+
+$('rDebtBox').style.display=$('rType').value==='debt'?'block':'none';
+
+}
+
+function resetMovement(){
+
+editingMovement=null;
+
+$('movementTitle').textContent='Nuevo movimiento';
+
+$('type').value='expense';
+
+$('concept').value='';
+
+$('quantity').value='';
+
+$('date').value=today();
+
+$('category').value='General';
+
+changeType();
+
+}
+
 function addMovement(){
 
 const type=$('type').value;
 
-const amount=Number($('quantity').value);
+const amount=round(Number($('quantity').value));
 
 const date=$('date').value;
 
@@ -752,13 +990,13 @@ const id=$('debtId').value;
 
 if(!Number.isFinite(amount)||amount<=0||!date||date>today()){
 
-alert('Introduce un importe válido y una fecha no futura.');
+alert('Introduce un importe y fecha válidos.');
 
 return;
 
 }
 
-if(type==='debt'&&amount>remaining(id)){
+if(type==='debt'&&amount>remaining(id,editingMovement)){
 
 alert('El importe supera la deuda pendiente.');
 
@@ -766,39 +1004,409 @@ return;
 
 }
 
-data.movements.push({
+const old=data.movements.find(m=>m.id===editingMovement);
 
-id:Date.now().toString(),
+const movement={
+
+id:editingMovement||uid(),
 
 type,amount,date,
 
 debt:type==='debt'?id:null,
 
-concept:$('concept').value.trim()||
+category:$('category').value,
 
-(type==='income'?'Ingreso':type==='expense'?'Gasto':'Devolución')
+concept:$('concept').value.trim()||'Movimiento',
 
-});
+recKey:old?.recKey||null
 
-$('concept').value='';
+};
 
-$('quantity').value='';
+if(old){
+
+data.movements=data.movements.map(m=>m.id===old.id?movement:m);
+
+}else{
+
+data.movements.push(movement);
+
+}
+
+resetMovement();
 
 persist();
-
-alert('Movimiento guardado');
 
 show('inicio');
 
 }
 
+function editMovement(id){
+
+const m=data.movements.find(m=>m.id===id);
+
+if(!m)return;
+
+editingMovement=id;
+
+$('movementTitle').textContent='Editar movimiento';
+
+$('type').value=m.type;
+
+$('concept').value=m.concept;
+
+$('quantity').value=m.amount;
+
+$('date').value=m.date;
+
+$('category').value=categories.includes(m.category)?m.category:'General';
+
+if(m.debt)$('debtId').value=m.debt;
+
+changeType();
+
+show('movimientos');
+
+}
+
 function removeMovement(id){
 
-if(confirm('¿Eliminar este movimiento?')){
+const m=data.movements.find(m=>m.id===id);
+
+if(!m)return;
+
+if(confirm('¿Eliminar este movimiento? Si es recurrente no se volverá a generar para esa fecha.')){
+
+if(m.recKey)data.skipped.push(m.recKey);
 
 data.movements=data.movements.filter(m=>m.id!==id);
 
 persist();
+
+}
+
+}
+
+function resetRecurring(){
+
+editingRecurring=null;
+
+$('recTitle').textContent='Nuevo recurrente';
+
+$('rType').value='expense';
+
+$('rConcept').value='';
+
+$('rAmount').value='';
+
+$('rDay').value=1;
+
+$('rFreq').value=1;
+
+$('rStart').value=today().slice(0,7);
+
+$('rMode').value='manual';
+
+$('rCategory').value='General';
+
+changeRecType();
+
+}
+
+function saveRecurring(){
+
+const amount=round(Number($('rAmount').value));
+
+const day=Number($('rDay').value);
+
+const start=$('rStart').value;
+
+const concept=$('rConcept').value.trim();
+
+if(!concept||!Number.isFinite(amount)||amount<=0||
+
+!Number.isInteger(day)||day<1||day>31||!start){
+
+alert('Completa todos los campos correctamente.');
+
+return;
+
+}
+
+const old=data.recurring.find(r=>r.id===editingRecurring);
+
+const r={
+
+id:editingRecurring||uid(),
+
+concept,amount,day,start,
+
+type:$('rType').value,
+
+category:$('rCategory').value,
+
+debt:$('rType').value==='debt'?$('rDebt').value:null,
+
+freq:Number($('rFreq').value),
+
+mode:$('rMode').value,
+
+active:old?old.active:true
+
+};
+
+if(r.mode==='auto'&&!confirm('Los pagos vencidos se registrarán automáticamente. Comprueba que no los hayas introducido ya manualmente. ¿Continuar?'))return;
+
+if(old)data.recurring=data.recurring.map(x=>x.id===old.id?r:x);
+
+else data.recurring.push(r);
+
+resetRecurring();
+
+processRecurring();
+
+persist();
+
+}
+
+function editRecurring(id){
+
+const r=data.recurring.find(x=>x.id===id);
+
+if(!r)return;
+
+editingRecurring=id;
+
+$('recTitle').textContent='Editar recurrente';
+
+$('rConcept').value=r.concept;
+
+$('rAmount').value=r.amount;
+
+$('rDay').value=r.day;
+
+$('rStart').value=r.start;
+
+$('rFreq').value=r.freq;
+
+$('rType').value=r.type;
+
+$('rMode').value=r.mode;
+
+$('rCategory').value=categories.includes(r.category)?r.category:'General';
+
+if(r.debt)$('rDebt').value=r.debt;
+
+changeRecType();
+
+$('recTitle').scrollIntoView();
+
+}
+
+function toggleRecurring(id){
+
+const r=data.recurring.find(x=>x.id===id);
+
+if(!r)return;
+
+r.active=!r.active;
+
+processRecurring();
+
+persist();
+
+}
+
+function deleteRecurring(id){
+
+if(confirm('¿Eliminar la programación? Los movimientos ya registrados se conservarán.')){
+
+data.recurring=data.recurring.filter(r=>r.id!==id);
+
+processRecurring();
+
+persist();
+
+}
+
+}
+
+function occurrences(r,until){
+
+const result=[];
+
+const parts=r.start.split('-').map(Number);
+
+const d=new Date(parts[0],parts[1]-1,1);
+
+for(let i=0;i<1200;i++){
+
+const year=d.getFullYear();
+
+const month=d.getMonth();
+
+const day=Math.min(r.day,new Date(year,month+1,0).getDate());
+
+const date=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+
+if(date>until)break;
+
+result.push({r,date,key:r.id+'_'+date.slice(0,7)});
+
+d.setMonth(d.getMonth()+r.freq);
+
+}
+
+return result;
+
+}
+
+function isHandled(key){
+
+return data.skipped.includes(key)||data.movements.some(m=>m.recKey===key);
+
+}
+
+function registerOccurrence(o){
+
+if(isHandled(o.key))return;
+
+const r=o.r;
+
+const amount=r.type==='debt'?Math.min(r.amount,remaining(r.debt)):r.amount;
+
+if(amount<=0){
+
+data.skipped.push(o.key);
+
+return;
+
+}
+
+data.movements.push({
+
+id:uid(),type:r.type,amount,date:o.date,
+
+concept:r.concept,category:r.category,
+
+debt:r.debt,recKey:o.key
+
+});
+
+}
+
+function processRecurring(){
+
+pending=[];
+
+const all=data.recurring.filter(r=>r.active)
+
+.flatMap(r=>occurrences(r,today()))
+
+.sort((a,b)=>a.date.localeCompare(b.date));
+
+for(const o of all){
+
+if(isHandled(o.key))continue;
+
+if(o.r.type==='debt'&&remaining(o.r.debt)<=0)continue;
+
+if(o.r.mode==='auto')registerOccurrence(o);
+
+else pending.push(o);
+
+}
+
+}
+
+function confirmPending(key){
+
+const o=pending.find(x=>x.key===key);
+
+if(!o)return;
+
+if(confirm('¿Confirmas que este movimiento se ha realizado?')){
+
+registerOccurrence(o);
+
+processRecurring();
+
+persist();
+
+}
+
+}
+
+function skipPending(key){
+
+if(confirm('¿Omitir este pago? No se añadirá al saldo.')){
+
+data.skipped.push(key);
+
+processRecurring();
+
+persist();
+
+}
+
+}
+
+function renderPending(){
+
+const home=$('homePending');
+
+const list=$('pendingList');
+
+home.replaceChildren();
+
+list.replaceChildren();
+
+if(!pending.length){
+
+home.textContent='No tienes movimientos pendientes.';
+
+list.textContent='Todo al día.';
+
+return;
+
+}
+
+home.textContent=`Tienes ${pending.length} movimientos por confirmar.`;
+
+for(const o of pending){
+
+const row=document.createElement('div');
+
+row.className='row line';
+
+const info=document.createElement('div');
+
+info.innerHTML=`<strong>${esc(o.r.concept)}</strong><br><small>${o.date} · ${money(o.r.amount)}</small>`;
+
+const actions=document.createElement('div');
+
+actions.className='actions';
+
+const yes=document.createElement('button');
+
+yes.className='mini green';
+
+yes.textContent='Confirmar';
+
+yes.onclick=()=>confirmPending(o.key);
+
+const no=document.createElement('button');
+
+no.className='mini danger';
+
+no.textContent='Omitir';
+
+no.onclick=()=>skipPending(o.key);
+
+actions.append(yes,no);
+
+row.append(info,actions);
+
+list.append(row);
 
 }
 
@@ -820,7 +1428,7 @@ const next={};
 
 for(const key in fields){
 
-next[key]=Number($(fields[key]).value);
+next[key]=round(Number($(fields[key]).value));
 
 if(!Number.isFinite(next[key])||next[key]<0){
 
@@ -850,29 +1458,41 @@ return;
 
 Object.assign(data,next);
 
-persist();
+processRecurring();
 
-alert('Ajustes guardados');
+persist();
 
 show('inicio');
 
 }
 
+function loadSettings(){
+
+$('cfgBalance').value=data.balance;
+
+$('cfgSalary').value=data.salary;
+
+$('cfgSaving').value=data.saving;
+
+$('cfgPayment').value=data.payment;
+
+$('cfgGarage').value=data.garage;
+
+$('cfgMoto').value=data.moto;
+
+}
+
 function render(){
 
-$('today').textContent=new Date().toLocaleDateString('es-ES',{
-
-day:'numeric',month:'long',year:'numeric'
-
-});
+$('today').textContent=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
 
 $('balance').textContent=money(balance());
 
 $('totalDebt').textContent=money(debt());
 
-$('saving').textContent=money(data.saving);
-
 $('debtBalance').textContent=money(debt());
+
+$('saving').textContent=money(data.saving);
 
 const current=data.movements.filter(m=>m.date.startsWith(today().slice(0,7)));
 
@@ -882,35 +1502,43 @@ $('income').textContent=money(sum('income'));
 
 $('expenses').textContent=money(sum('expense'));
 
-const free=data.salary-data.saving-data.payment;
+const fixedCost=fixed('expense');
+
+const free=data.salary-data.saving-data.payment-fixedCost;
+
+const variable=current.filter(m=>m.type==='expense'&&!m.recKey).reduce((s,m)=>s+m.amount,0);
 
 $('budget').innerHTML=`
+
+<div class="row"><small>Sueldo previsto</small><strong>${money(data.salary)}</strong></div>
 
 <div class="row"><small>Ahorro previsto</small><strong class="green">${money(data.saving)}</strong></div>
 
 ${progress(data.saving,data.salary)}
 
-<div class="row"><small>Cuota de deuda prevista</small><strong class="blue">${money(data.payment)}</strong></div>
+<div class="row"><small>Cuota de deuda</small><strong class="blue">${money(data.payment)}</strong></div>
 
 ${progress(data.payment,data.salary,'#729cff')}
 
-<div class="row"><small>Gastos personales previstos</small><strong>${money(free)}</strong></div>
+<div class="row"><small>Gastos fijos (media mensual)</small><strong class="red">${money(fixedCost)}</strong></div>
 
-${progress(free,data.salary,'#e5b86b')}
+${progress(fixedCost,data.salary,'#ff7885')}
 
-<div class="row line"><small>Gastos personales registrados</small><strong>${money(sum('expense'))}</strong></div>
+<div class="row line"><small>Presupuesto variable</small><strong>${money(free)}</strong></div>
 
-<div class="row"><small>Presupuesto personal restante</small><strong>${money(free-sum('expense'))}</strong></div>`;
+<div class="row"><small>Gastos variables registrados</small><strong>${money(variable)}</strong></div>
+
+<div class="row"><strong>Dinero libre previsto</strong><strong class="${free-variable>=0?'green':'red'}">${money(free-variable)}</strong></div>`;
 
 $('history').replaceChildren();
 
-if(!data.movements.length){
+const filter=$('historyMonth').value;
 
-$('history').textContent='Todavía no hay movimientos.';
+const movements=[...data.movements].filter(m=>!filter||m.date.startsWith(filter)).sort((a,b)=>b.date.localeCompare(a.date));
 
-}
+if(!movements.length)$('history').textContent='No hay movimientos.';
 
-[...data.movements].sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id)).forEach(m=>{
+for(const m of movements){
 
 const row=document.createElement('div');
 
@@ -918,35 +1546,133 @@ row.className='row line';
 
 const info=document.createElement('div');
 
-const name=document.createElement('strong');
+info.innerHTML=`<strong>${esc(m.concept)}</strong><br><small>${esc(m.date)} · ${esc(m.category||'General')}</small>`;
 
-name.textContent=m.concept;
+if(m.recKey)info.innerHTML+='<br><span class="tag">Recurrente</span>';
 
-const date=document.createElement('small');
+const value=document.createElement('div');
 
-date.textContent=m.date+(m.type==='debt'?' · '+(m.debt==='garage'?'Garaje':'Moto'):'');
+value.innerHTML=`<strong class="${m.type==='income'?'green':'red'}">${m.type==='income'?'+':'-'}${money(m.amount)}</strong>`;
 
-info.append(name,document.createElement('br'),date);
+const actions=document.createElement('div');
 
-const value=document.createElement('strong');
+actions.className='actions';
 
-value.className=m.type==='income'?'green':'red';
+const edit=document.createElement('button');
 
-value.textContent=(m.type==='income'?'+':'-')+money(m.amount);
+edit.className='mini';
 
-const btn=document.createElement('button');
+edit.textContent='Editar';
 
-btn.className='delete';
+edit.onclick=()=>editMovement(m.id);
 
-btn.textContent='×';
+const del=document.createElement('button');
 
-btn.onclick=()=>removeMovement(m.id);
+del.className='mini danger';
 
-row.append(info,value,btn);
+del.textContent='×';
+
+del.onclick=()=>removeMovement(m.id);
+
+actions.append(edit,del);
+
+value.append(actions);
+
+row.append(info,value);
 
 $('history').append(row);
 
-});
+}
+
+$('fixedIncome').textContent=money(fixed('income'));
+
+$('fixedExpenses').textContent=money(fixedCost);
+
+$('recList').replaceChildren();
+
+if(!data.recurring.length)$('recList').textContent='Todavía no hay recurrentes.';
+
+for(const r of data.recurring){
+
+const item=document.createElement('div');
+
+item.className='line';
+
+item.innerHTML=`
+
+<div class="row">
+
+<div><strong>${esc(r.concept)}</strong><br>
+
+<small>Día ${r.day} · Cada ${r.freq} mes(es)</small><br>
+
+<span class="tag">${r.active?'Activo':'Pausado'} · ${r.mode==='auto'?'Automático':'Manual'}</span></div>
+
+<strong class="${r.type==='income'?'green':'red'}">${money(r.amount)}</strong>
+
+</div>`;
+
+const actions=document.createElement('div');
+
+actions.className='actions';
+
+for(const [label,fn] of [
+
+['Editar',()=>editRecurring(r.id)],
+
+[r.active?'Pausar':'Activar',()=>toggleRecurring(r.id)],
+
+['Eliminar',()=>deleteRecurring(r.id)]
+
+]){
+
+const b=document.createElement('button');
+
+b.className='mini';
+
+b.textContent=label;
+
+b.onclick=fn;
+
+actions.append(b);
+
+}
+
+item.append(actions);
+
+item.style.paddingBottom='12px';
+
+$('recList').append(item);
+
+}
+
+const nowMonth=today().slice(0,7);
+
+const calendar=data.recurring.filter(r=>r.active)
+
+.flatMap(r=>occurrences(r,nowMonth+'-31'))
+
+.filter(o=>o.date.startsWith(nowMonth))
+
+.sort((a,b)=>a.date.localeCompare(b.date));
+
+$('calendar').innerHTML=calendar.length?calendar.map(o=>{
+
+const done=data.movements.some(m=>m.recKey===o.key);
+
+const skipped=data.skipped.includes(o.key);
+
+return `<div class="row line">
+
+<div><strong>${esc(o.r.concept)}</strong><br>
+
+<small>${o.date} · ${done?'Registrado':skipped?'Omitido':o.date<=today()?'Pendiente':'Próximo'}</small></div>
+
+<strong>${money(o.r.amount)}</strong></div>`;
+
+}).join(''):'No hay pagos programados este mes.';
+
+renderPending();
 
 $('debtCards').innerHTML=['garage','moto'].map(id=>`
 
@@ -974,11 +1700,11 @@ $('debtInfo').textContent=debt()===0?'No tienes pagos pendientes.':months===null
 
 $('goals').innerHTML=[3000,5000,10000,15000,20000].map(goal=>`
 
-<div class="row"><strong>${money(goal)}</strong><small>${Math.min(100,Math.max(0,balance()/goal*100)).toFixed(0)}%</small></div>
+<div class="row"><strong>${money(goal)}</strong><small>${Math.max(0,Math.min(100,balance()/goal*100)).toFixed(0)}%</small></div>
 
 ${progress(balance(),goal)}`).join('');
 
-$('forecast').innerHTML=Array.from({length:24},(_,j)=>{
+$('forecast').innerHTML=Array.from({length:36},(_,j)=>{
 
 const i=j+1,p=prediction(i);
 
@@ -1000,39 +1726,23 @@ const min=Math.min(0,...values);
 
 const max=Math.max(1,...values);
 
-const points=values.map((v,i)=>
-
-`${15+i*25},${145-(v-min)/(max-min)*125}`
-
-).join(' ');
+const points=values.map((v,i)=>`${15+i*25},${145-(v-min)/(max-min)*125}`).join(' ');
 
 $('chart').innerHTML=`
 
 <svg viewBox="0 0 330 180">
 
-<defs>
-
-<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-
-<stop offset="0%" stop-color="#42dda4" stop-opacity=".3"/>
-
-<stop offset="100%" stop-color="#42dda4" stop-opacity="0"/>
-
-</linearGradient>
-
-</defs>
-
 ${[30,70,110,150].map(y=>`<line x1="15" y1="${y}" x2="315" y2="${y}" stroke="#293546"/>`).join('')}
 
-<polygon points="15,150 ${points} 315,150" fill="url(#shade)"/>
+<polygon points="15,150 ${points} 315,150" fill="#42dda4" opacity=".12"/>
 
-<polyline points="${points}" fill="none" stroke="#42dda4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="${points}" fill="none" stroke="#42dda4" stroke-width="3"/>
 
 <text x="15" y="173" fill="#94a3b8" font-size="10">Hoy</text>
 
-<text x="150" y="173" fill="#94a3b8" font-size="10">6 meses</text>
+<text x="145" y="173" fill="#94a3b8" font-size="10">6 meses</text>
 
-<text x="270" y="173" fill="#94a3b8" font-size="10">12 meses</text>
+<text x="265" y="173" fill="#94a3b8" font-size="10">12 meses</text>
 
 </svg>`;
 
@@ -1064,47 +1774,25 @@ const file=event.target.files[0];
 
 if(!file)return;
 
-const imported=JSON.parse(await file.text());
+const imported=validate(JSON.parse(await file.text()));
 
-const keys=['balance','salary','saving','payment','garage','moto'];
-
-if(!keys.every(k=>typeof imported[k]==='number'&&Number.isFinite(imported[k])&&imported[k]>=0)||!Array.isArray(imported.movements)){
-
-throw new Error('Formato inválido');
-
-}
-
-if(!imported.movements.every(m=>
-
-typeof m.id==='string'&&
-
-['income','expense','debt'].includes(m.type)&&
-
-typeof m.amount==='number'&&Number.isFinite(m.amount)&&m.amount>0&&
-
-typeof m.concept==='string'&&
-
-typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&
-
-(m.type!=='debt'||['garage','moto'].includes(m.debt))
-
-))throw new Error('Movimientos inválidos');
-
-if(confirm('¿Sustituir tus datos actuales por esta copia?')){
+if(confirm('¿Sustituir los datos actuales por esta copia?')){
 
 data=imported;
 
-persist();
-
 loadSettings();
 
-alert('Copia restaurada');
+processRecurring();
+
+persist();
+
+alert('Copia restaurada.');
 
 }
 
 }catch(e){
 
-alert('No se ha podido importar el archivo.');
+alert('No se pudo importar la copia.');
 
 }
 
@@ -1112,29 +1800,33 @@ event.target.value='';
 
 }
 
-function loadSettings(){
+resetMovement();
 
-$('cfgBalance').value=data.balance;
-
-$('cfgSalary').value=data.salary;
-
-$('cfgSaving').value=data.saving;
-
-$('cfgPayment').value=data.payment;
-
-$('cfgGarage').value=data.garage;
-
-$('cfgMoto').value=data.moto;
-
-}
-
-$('date').value=today();
+resetRecurring();
 
 loadSettings();
 
-render();
+processRecurring();
+
+if(!firstRun)persist();
+
+else render();
 
 if(firstRun)show('ajustes');
+
+document.addEventListener('visibilitychange',()=>{
+
+if(!document.hidden){
+
+processRecurring();
+
+if(!firstRun||data.salary>0)persist();
+
+else render();
+
+}
+
+});
 
 </script>
 
