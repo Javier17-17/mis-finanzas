@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="theme-color" content="#0b1019">
+
+<title>Mis Finanzas</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{
+
+--bg:#0b1019;
+
+--card:#151e2c;
+
+--green:#42dda4;
+
+--blue:#729cff;
+
+--red:#ff7885;
+
+--muted:#94a3b8;
+
+--border:#263244;
+
+}
+
+body{
+
+margin:0;
+
+background:var(--bg);
+
+color:#f4f7fc;
+
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+
+padding:env(safe-area-inset-top) 18px 110px;
+
+}
+
+main{max-width:600px;margin:auto}
+
+h1{font-size:27px;margin:26px 0 5px}
+
+h2{font-size:19px;margin:0 0 16px}
+
+h3{font-size:15px;margin:0 0 10px}
+
+p{line-height:1.5}
+
+small,.muted{color:var(--muted)}
+
+.card{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+border-radius:20px;
+
+padding:19px;
+
+margin:15px 0;
+
+}
+
+.hero{
+
+background:linear-gradient(135deg,#193c35,#142331);
+
+}
+
+.balance{
+
+font-size:39px;
+
+font-weight:750;
+
+margin:12px 0;
+
+letter-spacing:-1.5px;
+
+}
+
+.green{color:var(--green)}
+
+.red{color:var(--red)}
+
+.blue{color:var(--blue)}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:12px;
+
+}
+
+.grid .card{margin:0}
+
+.amount{
+
+font-size:23px;
+
+font-weight:700;
+
+margin-top:9px;
+
+overflow-wrap:anywhere;
+
+}
+
+.row{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:10px;
+
+padding:12px 0;
+
+}
+
+.line{border-bottom:1px solid var(--border)}
+
+.progress{
+
+height:9px;
+
+background:#293546;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin:8px 0 15px;
+
+}
+
+.fill{
+
+height:100%;
+
+background:var(--green);
+
+border-radius:20px;
+
+}
+
+button,input,select{font:inherit}
+
+button{
+
+border:0;
+
+border-radius:13px;
+
+padding:14px;
+
+font-weight:650;
+
+cursor:pointer;
+
+}
+
+.primary{
+
+background:var(--green);
+
+color:#07271b;
+
+width:100%;
+
+}
+
+.secondary{
+
+background:#263244;
+
+color:white;
+
+width:100%;
+
+margin-top:10px;
+
+}
+
+input,select{
+
+width:100%;
+
+padding:14px;
+
+border-radius:12px;
+
+border:1px solid var(--border);
+
+background:#0d1521;
+
+color:white;
+
+font-size:16px;
+
+margin:7px 0 15px;
+
+}
+
+label{font-size:13px;color:var(--muted)}
+
+nav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+right:0;
+
+display:flex;
+
+justify-content:space-around;
+
+background:#111a28;
+
+border-top:1px solid var(--border);
+
+padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+
+z-index:10;
+
+}
+
+nav button{
+
+background:transparent;
+
+color:var(--muted);
+
+font-size:11px;
+
+padding:5px;
+
+}
+
+nav button.active{color:var(--green)}
+
+nav span{display:block;font-size:23px;margin-bottom:4px}
+
+.page{display:none}
+
+.page.active{display:block}
+
+svg{width:100%;height:auto}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+
+td,th{
+
+padding:12px 4px;
+
+text-align:right;
+
+border-bottom:1px solid var(--border);
+
+}
+
+td:first-child,th:first-child{text-align:left}
+
+.delete{
+
+background:transparent;
+
+color:var(--red);
+
+padding:8px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<section id="inicio" class="page active">
+
+<h1>Mis Finanzas</h1>
+
+<small id="today"></small>
+
+<div class="card hero">
+
+<small>Saldo disponible</small>
+
+<div class="balance green" id="balance"></div>
+
+<small>Dinero registrado en tu cuenta</small>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<small>Ingresos del mes</small>
+
+<div class="amount green" id="income"></div>
+
+</div>
+
+<div class="card">
+
+<small>Gastos del mes</small>
+
+<div class="amount red" id="expenses"></div>
+
+</div>
+
+<div class="card">
+
+<small>Deuda pendiente</small>
+
+<div class="amount" id="totalDebt"></div>
+
+</div>
+
+<div class="card">
+
+<small>Objetivo mensual</small>
+
+<div class="amount blue" id="saving"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Mi presupuesto mensual</h2>
+
+<div id="budget"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Previsión de ahorro</h2>
+
+<small>Próximos 12 meses</small>
+
+<div id="chart"></div>
+
+<div class="row">
+
+<small>Saldo previsto</small>
+
+<strong class="green" id="future"></strong>
+
+</div>
+
+</div>
+
+<button class="primary" onclick="show('movimientos')">
+
++ Añadir movimiento
+
+</button>
+
+</section>
+
+<section id="movimientos" class="page">
+
+<h1>Movimientos</h1>
+
+<p class="muted">Controla cada euro.</p>
+
+<div class="card">
+
+<h2>Nuevo movimiento</h2>
+
+<label>Tipo de movimiento</label>
+
+<select id="type" onchange="changeType()">
+
+<option value="income">Ingreso</option>
+
+<option value="expense">Gasto</option>
+
+<option value="debt">Devolución de deuda</option>
+
+</select>
+
+<div id="debtSelect" style="display:none">
+
+<label>Deuda que quieres pagar</label>
+
+<select id="debtId">
+
+<option value="garage">Plaza de garaje</option>
+
+<option value="moto">Moto</option>
+
+</select>
+
+</div>
+
+<label>Concepto</label>
+
+<input id="concept" placeholder="Nómina, gasolina, ocio...">
+
+<label>Importe (€)</label>
+
+<input id="quantity" type="number" min="0.01" step="0.01" placeholder="0.00">
+
+<label>Fecha</label>
+
+<input id="date" type="date">
+
+<button class="primary" onclick="addMovement()">Guardar movimiento</button>
+
+</div>
+
+<div class="card">
+
+<h2>Historial</h2>
+
+<div id="history"></div>
+
+</div>
+
+</section>
+
+<section id="deudas" class="page">
+
+<h1>Mis deudas</h1>
+
+<p class="muted">Cada pago cuenta.</p>
+
+<div class="card hero">
+
+<small>Total pendiente</small>
+
+<div class="balance" id="debtBalance"></div>
+
+<small>Préstamos sin intereses</small>
+
+</div>
+
+<div id="debtCards"></div>
+
+<div class="card">
+
+<h2>Fecha estimada de liquidación</h2>
+
+<div class="amount green" id="debtEnd"></div>
+
+<p class="muted" id="debtInfo"></p>
+
+</div>
+
+</section>
+
+<section id="prevision" class="page">
+
+<h1>Mi futuro</h1>
+
+<p class="muted">Visualiza cómo crecerá tu dinero.</p>
+
+<div class="card">
+
+<h2>Objetivos de ahorro</h2>
+
+<div id="goals"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Previsión mensual</h2>
+
+<small>Simulación desde tu saldo actual.</small>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Mes</th>
+
+<th>Ahorros</th>
+
+<th>Deuda</th>
+
+</tr>
+
+</thead>
+
+<tbody id="forecast"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="ajustes" class="page">
+
+<h1>Ajustes</h1>
+
+<p class="muted">Personaliza tus finanzas.</p>
+
+<div class="card">
+
+<label>Saldo inicial (€)</label>
+
+<input id="cfgBalance" type="number" step="0.01">
+
+<label>Sueldo mensual (€)</label>
+
+<input id="cfgSalary" type="number">
+
+<label>Ahorro mensual previsto (€)</label>
+
+<input id="cfgSaving" type="number">
+
+<label>Pago mensual de deuda (€)</label>
+
+<input id="cfgPayment" type="number">
+
+<label>Deuda inicial del garaje (€)</label>
+
+<input id="cfgGarage" type="number">
+
+<label>Deuda inicial de la moto (€)</label>
+
+<input id="cfgMoto" type="number">
+
+<button class="primary" onclick="saveSettings()">Guardar ajustes</button>
+
+</div>
+
+<div class="card">
+
+<h2>Copias de seguridad</h2>
+
+<p class="muted">Guarda una copia de tus datos periódicamente.</p>
+
+<button class="secondary" onclick="exportData()">Exportar datos</button>
+
+<button class="secondary" onclick="document.getElementById('importFile').click()">Importar datos</button>
+
+<input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button class="active" data-page="inicio" onclick="show('inicio')"><span>⌂</span>Inicio</button>
+
+<button data-page="movimientos" onclick="show('movimientos')"><span>↕</span>Movimientos</button>
+
+<button data-page="deudas" onclick="show('deudas')"><span>€</span>Deudas</button>
+
+<button data-page="prevision" onclick="show('prevision')"><span>↗</span>Previsión</button>
+
+<button data-page="ajustes" onclick="show('ajustes')"><span>⚙</span>Ajustes</button>
+
+</nav>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const money=n=>Number(n).toLocaleString('es-ES',{
+
+style:'currency',currency:'EUR'
+
+});
+
+const today=()=>{
+
+const d=new Date();
+
+return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+};
+
+const monthName=i=>{
+
+const d=new Date();
+
+d.setDate(1);
+
+d.setMonth(d.getMonth()+i);
+
+return d.toLocaleDateString('es-ES',{month:'short',year:'numeric'});
+
+};
+
+const defaults={
+
+balance:0,salary:0,saving:0,payment:0,
+
+garage:0,moto:0,movements:[]
+
+};
+
+let data;
+
+let firstRun=false;
+
+try{
+
+const saved=localStorage.getItem('misFinanzasV1');
+
+firstRun=!saved;
+
+data=saved?JSON.parse(saved):structuredClone(defaults);
+
+}catch(e){
+
+data=structuredClone(defaults);
+
+firstRun=true;
+
+}
+
+function persist(){
+
+try{
+
+localStorage.setItem('misFinanzasV1',JSON.stringify(data));
+
+}catch(e){
+
+alert('No se han podido guardar los datos. Exporta una copia de seguridad.');
+
+}
+
+render();
+
+}
+
+function show(page){
+
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+$(page).classList.add('active');
+
+document.querySelectorAll('nav button').forEach(b=>{
+
+b.classList.toggle('active',b.dataset.page===page);
+
+});
+
+window.scrollTo(0,0);
+
+}
+
+function balance(){
+
+return data.balance+data.movements.reduce((sum,m)=>
+
+sum+(m.type==='income'?m.amount:-m.amount),0);
+
+}
+
+function paid(id){
+
+return data.movements.filter(m=>m.type==='debt'&&m.debt===id)
+
+.reduce((sum,m)=>sum+m.amount,0);
+
+}
+
+function remaining(id){
+
+return Math.max(0,data[id]-paid(id));
+
+}
+
+function debt(){
+
+return remaining('garage')+remaining('moto');
+
+}
+
+function prediction(i){
+
+const repayment=Math.min(debt(),i*data.payment);
+
+return {
+
+balance:balance()+i*data.saving+Math.max(0,i*data.payment-repayment),
+
+debt:Math.max(0,debt()-repayment)
+
+};
+
+}
+
+function progress(value,total,color){
+
+const percent=total>0?Math.min(100,Math.max(0,value/total*100)):0;
+
+return `<div class="progress"><div class="fill" style="width:${percent}%;background:${color||'#42dda4'}"></div></div>`;
+
+}
+
+function changeType(){
+
+$('debtSelect').style.display=$('type').value==='debt'?'block':'none';
+
+}
+
+function addMovement(){
+
+const type=$('type').value;
+
+const amount=Number($('quantity').value);
+
+const date=$('date').value;
+
+const id=$('debtId').value;
+
+if(!Number.isFinite(amount)||amount<=0||!date||date>today()){
+
+alert('Introduce un importe válido y una fecha no futura.');
+
+return;
+
+}
+
+if(type==='debt'&&amount>remaining(id)){
+
+alert('El importe supera la deuda pendiente.');
+
+return;
+
+}
+
+data.movements.push({
+
+id:Date.now().toString(),
+
+type,amount,date,
+
+debt:type==='debt'?id:null,
+
+concept:$('concept').value.trim()||
+
+(type==='income'?'Ingreso':type==='expense'?'Gasto':'Devolución')
+
+});
+
+$('concept').value='';
+
+$('quantity').value='';
+
+persist();
+
+alert('Movimiento guardado');
+
+show('inicio');
+
+}
+
+function removeMovement(id){
+
+if(confirm('¿Eliminar este movimiento?')){
+
+data.movements=data.movements.filter(m=>m.id!==id);
+
+persist();
+
+}
+
+}
+
+function saveSettings(){
+
+const fields={
+
+balance:'cfgBalance',salary:'cfgSalary',
+
+saving:'cfgSaving',payment:'cfgPayment',
+
+garage:'cfgGarage',moto:'cfgMoto'
+
+};
+
+const next={};
+
+for(const key in fields){
+
+next[key]=Number($(fields[key]).value);
+
+if(!Number.isFinite(next[key])||next[key]<0){
+
+alert('Introduce cantidades válidas.');
+
+return;
+
+}
+
+}
+
+if(next.saving+next.payment>next.salary){
+
+alert('El ahorro y la cuota superan tu sueldo.');
+
+return;
+
+}
+
+if(next.garage<paid('garage')||next.moto<paid('moto')){
+
+alert('La deuda inicial no puede ser menor que lo ya devuelto.');
+
+return;
+
+}
+
+Object.assign(data,next);
+
+persist();
+
+alert('Ajustes guardados');
+
+show('inicio');
+
+}
+
+function render(){
+
+$('today').textContent=new Date().toLocaleDateString('es-ES',{
+
+day:'numeric',month:'long',year:'numeric'
+
+});
+
+$('balance').textContent=money(balance());
+
+$('totalDebt').textContent=money(debt());
+
+$('saving').textContent=money(data.saving);
+
+$('debtBalance').textContent=money(debt());
+
+const current=data.movements.filter(m=>m.date.startsWith(today().slice(0,7)));
+
+const sum=type=>current.filter(m=>m.type===type).reduce((s,m)=>s+m.amount,0);
+
+$('income').textContent=money(sum('income'));
+
+$('expenses').textContent=money(sum('expense'));
+
+const free=data.salary-data.saving-data.payment;
+
+$('budget').innerHTML=`
+
+<div class="row"><small>Ahorro previsto</small><strong class="green">${money(data.saving)}</strong></div>
+
+${progress(data.saving,data.salary)}
+
+<div class="row"><small>Cuota de deuda prevista</small><strong class="blue">${money(data.payment)}</strong></div>
+
+${progress(data.payment,data.salary,'#729cff')}
+
+<div class="row"><small>Gastos personales previstos</small><strong>${money(free)}</strong></div>
+
+${progress(free,data.salary,'#e5b86b')}
+
+<div class="row line"><small>Gastos personales registrados</small><strong>${money(sum('expense'))}</strong></div>
+
+<div class="row"><small>Presupuesto personal restante</small><strong>${money(free-sum('expense'))}</strong></div>`;
+
+$('history').replaceChildren();
+
+if(!data.movements.length){
+
+$('history').textContent='Todavía no hay movimientos.';
+
+}
+
+[...data.movements].sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id)).forEach(m=>{
+
+const row=document.createElement('div');
+
+row.className='row line';
+
+const info=document.createElement('div');
+
+const name=document.createElement('strong');
+
+name.textContent=m.concept;
+
+const date=document.createElement('small');
+
+date.textContent=m.date+(m.type==='debt'?' · '+(m.debt==='garage'?'Garaje':'Moto'):'');
+
+info.append(name,document.createElement('br'),date);
+
+const value=document.createElement('strong');
+
+value.className=m.type==='income'?'green':'red';
+
+value.textContent=(m.type==='income'?'+':'-')+money(m.amount);
+
+const btn=document.createElement('button');
+
+btn.className='delete';
+
+btn.textContent='×';
+
+btn.onclick=()=>removeMovement(m.id);
+
+row.append(info,value,btn);
+
+$('history').append(row);
+
+});
+
+$('debtCards').innerHTML=['garage','moto'].map(id=>`
+
+<div class="card">
+
+<h2>${id==='garage'?'Plaza de garaje':'Moto'}</h2>
+
+<div class="amount">${money(remaining(id))}</div>
+
+<small>Pendiente de devolver</small>
+
+${progress(paid(id),data[id])}
+
+<div class="row"><small>Devuelto</small><strong class="green">${money(paid(id))}</strong></div>
+
+<div class="row"><small>Deuda inicial</small><strong>${money(data[id])}</strong></div>
+
+</div>`).join('');
+
+const months=data.payment>0?Math.ceil(debt()/data.payment):null;
+
+$('debtEnd').textContent=debt()===0?'Sin deuda':months===null?'Sin fecha prevista':monthName(months);
+
+$('debtInfo').textContent=debt()===0?'No tienes pagos pendientes.':months===null?'Configura una cuota mensual.':`Quedan aproximadamente ${months} meses.`;
+
+$('goals').innerHTML=[3000,5000,10000,15000,20000].map(goal=>`
+
+<div class="row"><strong>${money(goal)}</strong><small>${Math.min(100,Math.max(0,balance()/goal*100)).toFixed(0)}%</small></div>
+
+${progress(balance(),goal)}`).join('');
+
+$('forecast').innerHTML=Array.from({length:24},(_,j)=>{
+
+const i=j+1,p=prediction(i);
+
+return `<tr><td>${monthName(i)}</td><td class="green">${money(p.balance)}</td><td>${money(p.debt)}</td></tr>`;
+
+}).join('');
+
+$('future').textContent=money(prediction(12).balance);
+
+drawChart();
+
+}
+
+function drawChart(){
+
+const values=Array.from({length:13},(_,i)=>prediction(i).balance);
+
+const min=Math.min(0,...values);
+
+const max=Math.max(1,...values);
+
+const points=values.map((v,i)=>
+
+`${15+i*25},${145-(v-min)/(max-min)*125}`
+
+).join(' ');
+
+$('chart').innerHTML=`
+
+<svg viewBox="0 0 330 180">
+
+<defs>
+
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+
+<stop offset="0%" stop-color="#42dda4" stop-opacity=".3"/>
+
+<stop offset="100%" stop-color="#42dda4" stop-opacity="0"/>
+
+</linearGradient>
+
+</defs>
+
+${[30,70,110,150].map(y=>`<line x1="15" y1="${y}" x2="315" y2="${y}" stroke="#293546"/>`).join('')}
+
+<polygon points="15,150 ${points} 315,150" fill="url(#shade)"/>
+
+<polyline points="${points}" fill="none" stroke="#42dda4" stroke-width="3" stroke-linejoin="round"/>
+
+<text x="15" y="173" fill="#94a3b8" font-size="10">Hoy</text>
+
+<text x="150" y="173" fill="#94a3b8" font-size="10">6 meses</text>
+
+<text x="270" y="173" fill="#94a3b8" font-size="10">12 meses</text>
+
+</svg>`;
+
+}
+
+function exportData(){
+
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement('a');
+
+a.href=url;
+
+a.download='mis-finanzas-'+today()+'.json';
+
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+}
+
+async function importData(event){
+
+try{
+
+const file=event.target.files[0];
+
+if(!file)return;
+
+const imported=JSON.parse(await file.text());
+
+const keys=['balance','salary','saving','payment','garage','moto'];
+
+if(!keys.every(k=>typeof imported[k]==='number'&&Number.isFinite(imported[k])&&imported[k]>=0)||!Array.isArray(imported.movements)){
+
+throw new Error('Formato inválido');
+
+}
+
+if(!imported.movements.every(m=>
+
+typeof m.id==='string'&&
+
+['income','expense','debt'].includes(m.type)&&
+
+typeof m.amount==='number'&&Number.isFinite(m.amount)&&m.amount>0&&
+
+typeof m.concept==='string'&&
+
+typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&
+
+(m.type!=='debt'||['garage','moto'].includes(m.debt))
+
+))throw new Error('Movimientos inválidos');
+
+if(confirm('¿Sustituir tus datos actuales por esta copia?')){
+
+data=imported;
+
+persist();
+
+loadSettings();
+
+alert('Copia restaurada');
+
+}
+
+}catch(e){
+
+alert('No se ha podido importar el archivo.');
+
+}
+
+event.target.value='';
+
+}
+
+function loadSettings(){
+
+$('cfgBalance').value=data.balance;
+
+$('cfgSalary').value=data.salary;
+
+$('cfgSaving').value=data.saving;
+
+$('cfgPayment').value=data.payment;
+
+$('cfgGarage').value=data.garage;
+
+$('cfgMoto').value=data.moto;
+
+}
+
+$('date').value=today();
+
+loadSettings();
+
+render();
+
+if(firstRun)show('ajustes');
+
+</script>
+
+</body>
+
+</html>
