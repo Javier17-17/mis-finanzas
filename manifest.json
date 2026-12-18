@@ -1,0 +1,14 @@
+
+{
+  "id": "./",
+  "name": "Mis Finanzas",
+  "short_name": "Finanzas",
+  "description": "Mi aplicación de gestión financiera personal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1019",
+  "theme_color": "#0b1019",
+  "lang": "es"
+}
